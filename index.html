@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A gift for my sweetheart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #ff6b9d;
+            --color-secondary: #9c4dff;
+            --color-accent: #4fc3f7;
+            --color-gold: #ffd700;
+            --color-bg-dark: #0a0a1a;
+            --color-bg-light: #1a1a2e;
+            --color-text: #f5f5f5;
+            --color-text-secondary: #d1c4e9;
+            --gradient-love: linear-gradient(135deg, #ff6b9d 0%, #9c4dff 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ff9100 100%);
+            --gradient-blue: linear-gradient(135deg, #4fc3f7 0%, #9c4dff 100%);
+            --border-radius: 20px;
+            --spacing-xs: 10px;
+            --spacing-sm: 20px;
+            --spacing-md: 30px;
+            --spacing-lg: 50px;
+            --spacing-xl: 80px;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background-color: var(--color-bg-dark);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        /* صفحة الترحيب */
+        #welcome-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 30% 30%, #1a1a2e 0%, #0a0a1a 100%);
+        }
+        .qrcode-image {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 12px;
+}
+
+
+        .romantic-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(156, 77, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--color-primary);
+            opacity: 0.3;
+            font-size: 20px;
+            animation: floatHeart 15s linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .welcome-content {
+            max-width: 900px;
+            width: 100%;
+            z-index: 1;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title-container {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: var(--spacing-sm);
+            background: var(--gradient-love);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.6rem;
+            color: var(--color-gold);
+            font-weight: 300;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .love-message {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .message-text {
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .highlight {
+            color: var(--color-accent);
+            font-weight: 500;
+        }
+
+        .start-btn {
+            background: var(--gradient-love);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        /* الصفحة الرئيسية */
+        #main-content {
+            display: none;
+            padding: var(--spacing-xl) 0;
+        }
+
+        .section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title span {
+            background: var(--gradient-love);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .title-decoration {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+
+        /* قسم أغانينا - التصميم الجديد */
+        .song-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .music-player {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(156, 77, 255, 0.1));
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .album-cover {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #ff6b9d, #9c4dff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .album-cover::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .album-art {
+            position: relative;
+            z-index: 2;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--color-bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .album-art i {
+            font-size: 4rem;
+            color: var(--color-primary);
+        }
+
+        .player-controls {
+            padding: var(--spacing-lg);
+            background: rgba(10, 10, 26, 0.8);
+        }
+
+        .song-info-player {
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .song-title-player {
+            font-size: 1.8rem;
+            color: var(--color-gold);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .song-artist {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: var(--spacing-md) 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-love);
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: var(--color-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .play-pause-btn {
+            background: var(--gradient-love);
+            width: 60px;
+            height: 60px;
+            font-size: 1.8rem;
+        }
+
+        .play-pause-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        /* قسم الباركودات الثلاثة */
+        .qrcodes-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .qrcodes-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        @media (max-width: 992px) {
+            .qrcodes-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .qrcodes-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .qrcode-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qrcode-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .qrcode-image-container {
+            width: 100%;
+            max-width: 250px;
+            height: 250px;
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .qrcode-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #eee 25%, #fff 25%, #fff 50%, #eee 50%, #eee 75%, #fff 75%);
+            background-size: 20px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qrcode-placeholder i {
+            font-size: 3.5rem;
+            color: #666;
+            z-index: 2;
+        }
+
+        .qrcode-title {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .qrcode-description {
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .qrcode-hint {
+            color: var(--color-gold);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: var(--spacing-sm);
+        }
+
+        /* قسم الصور الثلاثة - تم التعديل هنا */
+        .photos-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        @media (max-width: 992px) {
+            .photos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .photos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* العنصر الثالث - فيديو */
+        .video-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            background: #000;
+        }
+
+        .video-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .video-item:hover video {
+            transform: scale(1.05);
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 70px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .video-item:hover .video-controls {
+            opacity: 1;
+        }
+
+        .video-control-btn {
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .video-control-btn:hover {
+            background: var(--color-primary);
+            transform: scale(1.1);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: var(--spacing-lg);
+            color: white;
+            transform: translateY(0);
+            transition: var(--transition);
+            z-index: 5;
+        }
+
+        .photo-caption h3 {
+            font-size: 1.4rem;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-gold);
+        }
+
+        .photo-caption p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* قسم ضحكتك الجميلة */
+        .smile-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .smile-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .smile-image {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .smile-image img {
+            width: 76%;
+            height: 160%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .smile-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .smile-text {
+            padding: var(--spacing-lg);
+        }
+
+        .smile-title {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .smile-description {
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: var(--spacing-xl);
+        }
+
+        .countdown {
+            font-size: 1.5rem;
+            margin: var(--spacing-lg) 0;
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+
+        .heart-signature {
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin: var(--spacing-md) 0;
+        }
+
+        .final-message {
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto var(--spacing-md);
+            line-height: 1.8;
+        }
+
+        /* التجاوب */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .smile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .song-title-player {
+                font-size: 1.5rem;
+            }
+            
+            .smile-image {
+                height: 300px;
+            }
+            
+            .photo-item, .video-item {
+                height: 280px;
+            }
+            
+            .album-cover {
+                height: 250px;
+            }
+            
+            .album-art {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .control-buttons {
+                gap: var(--spacing-md);
+            }
+            
+            .qrcode-image-container {
+                height: 220px;
+            }
+            
+            .video-controls {
+                bottom: 60px;
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .message-text {
+                font-size: 1rem;
+            }
+            
+            .album-cover {
+                height: 200px;
+            }
+            
+            .album-art {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .album-art i {
+                font-size: 3rem;
+            }
+            
+            .control-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .play-pause-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .photo-item, .video-item {
+                height: 250px;
+            }
+            
+            .qrcode-image-container {
+                height: 200px;
+            }
+            
+            .video-control-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة الترحيب -->
+    <section id="welcome-page">
+        <div class="romantic-bg"></div>
+        <div class="floating-hearts" id="floating-hearts"></div>
+        
+        <div class="welcome-content">
+            <div class="title-container">
+                <h1 class="main-title">كل سنه وانتي معايا منورتي</h1>
+                <div class="subtitle">إلى أغلى شخص في حياتي</div>
+            </div>
+            
+            <div class="love-message">
+                <p class="message-text">مبدئياً انتي كدا كدا عارفه انك اغلي حاجه في حياتي صح واحلي حاجه حصلتلي في الدنيا دي والله
+
+سنه عدت وسنه جايه وانا جنبك وانتي معايا لحد اخر العمر ينور عيني</p>
+                
+            </div>
+            
+            <button class="start-btn" id="start-btn">
+                <span>اقل حاجه ممكن اعملها ليكي</span>
+                <i class="fas fa-heart"></i>
+            </button>
+        </div>
+    </section>
+    
+    <!-- المحتوى الرئيسي -->
+    <main id="main-content" class="container">
+        <!-- قسم أغانينا المفضلة مع مشغل موسيقى -->
+        <section class="section song-section">
+            <h2 class="section-title">
+                <span>أغانينا المفضلة</span>
+                <div class="title-decoration"></div>
+            </h2>
+            <div class="music-player">
+                <div class="album-cover">
+                    <div class="album-art">
+                        <i class="fas fa-music"></i>
+                    </div>
+                </div>
+                <div class="player-controls">
+                    <div class="song-info-player">
+                        <h3 class="song-title-player">اكتر اغنيه بنحبها</h3>
+                    </div>
+                    
+                    <div class="time-display">
+                        <span id="current-time">0:00</span>
+                        <span id="total-time">0:00</span>
+                    </div>
+                    
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    
+                    <div class="control-buttons">
+                        <button class="control-btn" id="prev-btn">
+                            <i class="fas fa-step-backward"></i>
+                        </button>
+                        <button class="control-btn play-pause-btn" id="play-pause-btn">
+                            <i class="fas fa-play" id="play-icon"></i>
+                        </button>
+                        <button class="control-btn" id="next-btn">
+                            <i class="fas fa-step-forward"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم الباركودات الثلاثة -->
+        <section class="section qrcodes-section">
+            <h2 class="section-title">
+                <span>هدايا خاصة</span>
+                <div class="title-decoration"></div>
+            </h2>
+            <div class="qrcodes-container">
+                <!-- باركود 1 -->
+                <div class="qrcode-card">
+                    <div class="qrcode-image-container">
+                        <img src="qr/awl.jpg" alt="QR Code" class="qrcode-image">
+                    </div>
+                    <h3 class="qrcode-title">اول حاجه</h3>
+                    <p class="qrcode-description">
+                            اول صوره لينا سوا كانت في عيد ميلادك                   
+                        </p>
+                    <p class="qrcode-hint">✧ هدية خاصة ✧</p>
+                </div>
+                
+                <!-- باركود 2 -->
+                <div class="qrcode-card">
+                    <div class="qrcode-image-container">
+                        <img src="qr/tani.jpg" alt="QR Code" class="qrcode-image">
+                    </div>
+                    <h3 class="qrcode-title">تاني حاجه</h3>
+                    <p class="qrcode-description">
+                        دي بقا بتعبر عن حبي ليكي يبتت                   
+                    </p>
+                    <p class="qrcode-hint">✧ ذكرى لا تنسى ✧</p>
+                </div>
+            </div>
+                
+                <!-- باركود 3 -->
+                <div class="qrcode-card">
+                    <div class="qrcode-image-container">
+                        <img src="qr/talt.jpg" alt="QR Code" class="qrcode-image">
+                    </div>
+                    <h3 class="qrcode-title">تالت حاجه</h3>
+                    <p class="qrcode-description">
+                        دول شويه صور لينا 
+                    </p>
+                    <p class="qrcode-hint">✧ مفاجأة خاصة ✧</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم ضحكتك الجميلة -->
+        <section class="section smile-section">
+            <h2 class="section-title">
+                <span>أجمل لحظاتنا</span>
+                <div class="title-decoration"></div>
+            </h2>
+            <div class="smile-container">
+                <div class="smile-image">
+                    <img src="img/ss.jpeg" alt="ضحكتك الجميلة">
+                </div>
+                <div class="smile-text">
+                    <h3 class="smile-title">احلي منوره في الدنيا ❤</h3>
+                        بموت فيكي انتي وعيونك القناصتين دول هما اللي جابوني الأرض ومبقتش عارف استغني عنك  
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم الصور الثلاثة -->
+        <section class="section photos-section">
+            <h2 class="section-title">
+                <span>ذكرياتنا</span>
+                <div class="title-decoration"></div>
+            </h2>
+            <div class="photos-grid">
+                <!-- صورة 1 -->
+                <div class="photo-item">
+                    <img src="img/dd.jpeg" alt=" ">
+                    <div class="photo-caption">
+                        <h3>قناصه مميته والله</h3>
+                    </div>
+                </div>
+                
+                <!-- صورة 2 -->
+                <div class="photo-item">
+                    <img src="img/zz.jpeg" alt=" ">
+                    <div class="photo-caption">
+                        <h3>اول صوره بالاسكراب لاحلي ميس في الدنيا كلها</h3>
+                    </div>
+                </div>
+                
+                <!-- صورة 3 - تحولت إلى فيديو -->
+                <div class="video-item">
+                    <video id="memoryVideo">
+                        <source src="video/vid.mp4" type="video/mp4">
+                        <source src="video/vid.webm" type="video/webm">
+                        متصفحك لا يدعم تشغيل الفيديو
+                    </video>
+                    <div class="video-controls">
+                        <button class="video-control-btn" id="volumeBtn">
+                            <i class="fas fa-volume-up" id="volumeIcon"></i>
+                        </button>
+                        <button class="video-control-btn" id="playPauseVideoBtn">
+                            <i class="fas fa-play" id="playPauseIcon"></i>
+                        </button>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>بحب الفيديو دا ليكي علشان ابتسامتك العسل دي وعلشان كان يوم الباور ههههه</h3>
+                        <p class="video-instruction">إضغط على زر التشغيل للاستماع للفيديو</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- الفوتر -->
+    <footer class="container">
+        <div class="countdown" id="countdown">
+            العد التنازلي للسنة الجديدة
+        </div>
+        
+        <div class="final-message">
+            <p>وفي النهايه عاوز اقولك اني بحبك وبحب كل حاجه فيكي بحب شكلك وبحب ضحكتك ربنا يخليكي ليا يحبيبتي ونفضل مع بعض العمر كله يحتتي</p>
+        </div>
+        
+        <div class="heart-signature">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <p class="copyright">صنع بكل الحب ❤️ 2025</p>
+    </footer>
+
+    <script>
+        // إنشاء القلوب العائمة
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.fontSize = `${Math.random() * 15 + 15}px`;
+                container.appendChild(heart);
+            }
+        }
+
+        // زر البداية
+        document.getElementById('start-btn').addEventListener('click', function() {
+            document.getElementById('welcome-page').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            
+            // إضافة تأثير للعناصر
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // التمرير للنهاية
+            setTimeout(() => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, 300);
+        });
+
+        // مشغل الموسيقى
+        class MusicPlayer {
+            constructor() {
+                this.audio = new Audio();
+                this.isPlaying = false;
+                this.currentTime = 0;
+                this.duration = 0;
+                
+                // عناصر التحكم
+                this.playPauseBtn = document.getElementById('play-pause-btn');
+                this.playIcon = document.getElementById('play-icon');
+                this.prevBtn = document.getElementById('prev-btn');
+                this.nextBtn = document.getElementById('next-btn');
+                this.progressBar = document.getElementById('progress-bar');
+                this.progressContainer = document.getElementById('progress-container');
+                this.currentTimeEl = document.getElementById('current-time');
+                this.totalTimeEl = document.getElementById('total-time');
+                
+                // إعداد الأغنية
+                this.setupAudio();
+                this.setupEventListeners();
+            }
+            
+            setupAudio() {
+                // هنا ضع رابط ملف الأغنية الخاص بك
+                this.audio.src = 'sound/ass.mp4';
+                
+                this.audio.addEventListener('loadedmetadata', () => {
+                    this.duration = this.audio.duration;
+                    this.updateTimeDisplay();
+                });
+                
+                this.audio.addEventListener('timeupdate', () => {
+                    this.updateProgress();
+                    this.updateTimeDisplay();
+                });
+                
+                this.audio.addEventListener('ended', () => {
+                    this.isPlaying = false;
+                    this.playIcon.classList.remove('fa-pause');
+                    this.playIcon.classList.add('fa-play');
+                });
+            }
+            
+            setupEventListeners() {
+                this.playPauseBtn.addEventListener('click', () => this.togglePlay());
+                this.prevBtn.addEventListener('click', () => this.prev());
+                this.nextBtn.addEventListener('click', () => this.next());
+                
+                this.progressContainer.addEventListener('click', (e) => {
+                    const rect = this.progressContainer.getBoundingClientRect();
+                    const percent = (e.clientX - rect.left) / rect.width;
+                    this.audio.currentTime = percent * this.duration;
+                });
+            }
+            
+            togglePlay() {
+                if (this.isPlaying) {
+                    this.pause();
+                } else {
+                    this.play();
+                }
+            }
+            
+            play() {
+                this.audio.play();
+                this.isPlaying = true;
+                this.playIcon.classList.remove('fa-play');
+                this.playIcon.classList.add('fa-pause');
+            }
+            
+            pause() {
+                this.audio.pause();
+                this.isPlaying = false;
+                this.playIcon.classList.remove('fa-pause');
+                this.playIcon.classList.add('fa-play');
+            }
+            
+            prev() {
+                this.audio.currentTime = Math.max(0, this.audio.currentTime - 10);
+            }
+            
+            next() {
+                this.audio.currentTime = Math.min(this.duration, this.audio.currentTime + 10);
+            }
+            
+            updateProgress() {
+                const percent = (this.audio.currentTime / this.duration) * 100;
+                this.progressBar.style.width = `${percent}%`;
+            }
+            
+            updateTimeDisplay() {
+                const currentMinutes = Math.floor(this.audio.currentTime / 60);
+                const currentSeconds = Math.floor(this.audio.currentTime % 60);
+                const totalMinutes = Math.floor(this.duration / 60);
+                const totalSeconds = Math.floor(this.duration % 60);
+                
+                this.currentTimeEl.textContent = `${currentMinutes}:${currentSeconds.toString().padStart(2, '0')}`;
+                this.totalTimeEl.textContent = `${totalMinutes}:${totalSeconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        // التحكم في الفيديو
+        function setupVideoControls() {
+            const video = document.getElementById('memoryVideo');
+            const playPauseVideoBtn = document.getElementById('playPauseVideoBtn');
+            const volumeBtn = document.getElementById('volumeBtn');
+            const playPauseIcon = document.getElementById('playPauseIcon');
+            const volumeIcon = document.getElementById('volumeIcon');
+            
+            if (!video) return;
+            
+            // إزالة خاصية autoplay و controls
+            video.autoplay = false;
+            video.removeAttribute('controls');
+            video.muted = false;
+            video.volume = 0; // الصوت مطفى في البداية
+            
+            // تحديث أيقونة الصوت
+            volumeIcon.classList.remove('fa-volume-up');
+            volumeIcon.classList.add('fa-volume-mute');
+            
+            // زر التشغيل/الإيقاف
+            playPauseVideoBtn.addEventListener('click', function() {
+                if (video.paused) {
+                    video.play();
+                    playPauseIcon.classList.remove('fa-play');
+                    playPauseIcon.classList.add('fa-pause');
+                } else {
+                    video.pause();
+                    playPauseIcon.classList.remove('fa-pause');
+                    playPauseIcon.classList.add('fa-play');
+                }
+            });
+            
+            // زر الصوت
+            volumeBtn.addEventListener('click', function() {
+                if (video.volume === 0) {
+                    video.volume = 1.0; // تشغيل الصوت
+                    volumeIcon.classList.remove('fa-volume-mute');
+                    volumeIcon.classList.add('fa-volume-up');
+                } else {
+                    video.volume = 0; // إيقاف الصوت
+                    volumeIcon.classList.remove('fa-volume-up');
+                    volumeIcon.classList.add('fa-volume-mute');
+                }
+            });
+            
+            // تحديث أيقونة التشغيل تلقائياً
+            video.addEventListener('play', function() {
+                playPauseIcon.classList.remove('fa-play');
+                playPauseIcon.classList.add('fa-pause');
+            });
+            
+            video.addEventListener('pause', function() {
+                playPauseIcon.classList.remove('fa-pause');
+                playPauseIcon.classList.add('fa-play');
+            });
+            
+            // إعادة الفيديو إلى البداية عند الانتهاء
+            video.addEventListener('ended', function() {
+                this.currentTime = 0;
+                playPauseIcon.classList.remove('fa-pause');
+                playPauseIcon.classList.add('fa-play');
+            });
+            
+            // النقر على الفيديو للتشغيل/الإيقاف
+            video.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (video.paused) {
+                    video.play();
+                    playPauseIcon.classList.remove('fa-play');
+                    playPauseIcon.classList.add('fa-pause');
+                } else {
+                    video.pause();
+                    playPauseIcon.classList.remove('fa-pause');
+                    playPauseIcon.classList.add('fa-play');
+                }
+            });
+            
+            // تكبير الفيديو عند النقر المزدوج
+            video.addEventListener('dblclick', function() {
+                if (video.requestFullscreen) {
+                    video.requestFullscreen();
+                } else if (video.webkitRequestFullscreen) {
+                    video.webkitRequestFullscreen();
+                } else if (video.msRequestFullscreen) {
+                    video.msRequestFullscreen();
+                }
+            });
+        }
+
+        // العد التنازلي للسنة الجديدة
+        function updateCountdown() {
+            const now = new Date();
+            const newYear = new Date(now.getFullYear() + 1, 0, 1);
+            const diff = newYear - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown').innerHTML = `
+                ${days} يوم ${hours} ساعة ${minutes} دقيقة ${seconds} ثانية<br>
+                حتى السنة الجديدة
+            `;
+        }
+
+        // تأثيرات التمرير
+        function handleScrollAnimations() {
+            const sections = document.querySelectorAll('.section');
+            const windowHeight = window.innerHeight;
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                
+                if (sectionTop < windowHeight * 0.8) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // تأثيرات للصور والفيديو
+        function setupMediaEffects() {
+            const mediaItems = document.querySelectorAll('.photo-item, .video-item');
+            mediaItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        }
+
+        // تهيئة الصفحة
+        window.onload = function() {
+            createFloatingHearts();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // إنشاء مشغل الموسيقى
+            const musicPlayer = new MusicPlayer();
+            
+            // إعداد تأثيرات الوسائط
+            setupMediaEffects();
+            
+            // إعداد تحكم الفيديو - بدون تشغيل تلقائي
+            setupVideoControls();
+            
+            // إضافة حدث التمرير
+            window.addEventListener('scroll', handleScrollAnimations);
+            
+            // تشغيل التأثيرات المبدئية
+            setTimeout(() => {
+                handleScrollAnimations();
+            }, 500);
+        };
+    </script>
+</body>
+</html>
